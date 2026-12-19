@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Doctor fails clearly without keys
+        shell: bash
+        run: |
+          set +e
+          HOME="$(mktemp -d)" OPENAI_API_KEY= GITHUB_TOKEN= node dist/cli.js doctor
+          code=$?
+          set -e
+          test "$code" -ne 0
