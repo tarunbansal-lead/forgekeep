@@ -1,0 +1,64 @@
+{
+  "author": "Tarun Bansal",
+  "bin": {
+    "forgekeep": "dist/cli.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "commander": "^15.1.0",
+    "octokit": "^5.0.7",
+    "openai": "^7.79.0"
+  },
+  "description": "Local-first CLI that helps open-source maintainers triage GitHub issues, review pull requests, and draft release notes.",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "github",
+    "maintainer",
+    "open-source",
+    "triage",
+    "pull-request-review",
+    "release-notes",
+    "cli"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "forgekeep",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"try{require('node:fs').chmodSync('dist/cli.js',0o755)}catch{}\"",
+    "prepublishOnly": "npm run build && npm test",
+    "start": "node dist/cli.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tarunbansal-lead/forgekeep.git"
+  },
+  "homepage": "https://github.com/tarunbansal-lead/forgekeep#readme",
+  "bugs": {
+    "url": "https://github.com/tarunbansal-lead/forgekeep/issues"
+  }
+}
